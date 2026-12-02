@@ -1,4 +1,4 @@
-#! bin/bash/
+#!/bin/bash
 
 docker build . -t bios611_final_project
 
