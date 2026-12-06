@@ -1,7 +1,7 @@
 source("code/utils.R")
 
 ## reading data
-players <- read_csv("data/PlayerStatistics.csv")
+players <- read_csv("data/PlayerStatisticsExtended.csv")
 
 ## filtering to westbrook's regular season games
 westbrook <- players %>%
@@ -14,9 +14,14 @@ westbrook <- westbrook %>%
   mutate(playerTeam = standardize_team(playerteamCity, playerteamName),
     opponentTeam = standardize_team(opponentteamCity, opponentteamName))
 
+## getting season column
+westbrook <- westbrook %>%
+  mutate(season_start = 2000 + as.numeric(substr(gameId, 2, 3)), season = 
+    paste0(season_start, "-", substr(season_start + 1, 3, 4)))
+
 ## keeping only relevant columns
 westbrook <- westbrook %>% 
-  select(playerTeam, opponentTeam, win:plusMinusPoints)
+  select(playerTeam, opponentTeam, season, win, home, numMinutes:percentTeamPoints)
 
 ## saving
 ensure_directory("derived_data")
