@@ -1,0 +1,133 @@
+---
+title: "The Evolution of Russell Westbrook"
+author: "Kejin Dong"
+date: "12/08/2026"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, out.width = "100%")
+```
+
+## Introduction
+
+Russell Westbrook is one of the most accomplished and polarizing players in NBA history. In 2016-17, he became the first player since Oscar Robertson in 1961-62 to average a triple-double (at least 10 points, 10 rebounds and 10 assists) over an entire season, and he was named the league's Most Valuable Player (MVP). He averaged a triple-double in three more seasons and retired in 2026 as the NBA's all-time leader in triple-doubles, with 209. He was also a nine-time All-Star, a nine-time All-NBA selection, a two-time All-Star Game MVP, a two-time scoring champion and a three-time assists leader. Despite these accomplishments, he has often been criticized for his inefficient scoring, his turnovers, and whether his style of play contributes to winning basketball. This contrast makes him an interesting player to study.
+
+This project uses his game-by-game statistics to look at how his game changed over his career, whether his triple-doubles are associated with winning, which opponents he played best against, and which parts of his box score say the most about whether his team won. Westbrook is my favorite player, but I aim to set that bias aside and evaluate him objectively.
+
+The data come from `PlayerStatisticsExtended.csv` in the *NBA Dataset: Box Scores and Stats (1947 - Today)* Kaggle repository. I kept every regular-season game Westbrook played from 2008-09 to 2025-26, which is 1,301 games over 18 seasons. For simplicity, I combined teams that changed names or locations. I excluded playoff games because the competition, intensity, coaching strategies and player rotations are very different from the regular season.
+
+## Career Evolution
+
+I first looked at how his points, rebounds and assists per game changed over his career. The shaded bands and labels show which team he was on. He changed teams during 2022-23, so that season is split between the Lakers and Clippers.
+
+```{r}
+knitr::include_graphics("figures/career_evolution.png")
+```
+
+The plot shows his path from a promising rookie to a franchise superstar and, eventually, to a limited role player. He scored 15.3 points per game as a rookie and peaked at 31.6 in 2016-17, his MVP season. His rebounds and assists peaked in 2020-21 with the Wizards, at 11.5 and 11.7 per game. All three dropped sharply the next season when he joined the Lakers, which many saw as the start of his downfall. The reason for the decline is not studied here, but many believe it was because he was forced to play a more off-ball role compared to before in order to accomdate playing with LeBron James (a very ball-dominant player). Moreover, the team was badly structured for Westbrook with many non-shooters on the team. After, his scoring reached a low of 11.1 points in 2023-24 with the Clippers, but he had a small late-career resurgence after that.
+
+Part of this drop is because he played less. He averaged about 32 to 36 minutes in most seasons through 2021-22, but only 22 to 29 in his last four. To account for this, I plotted the same statistics per 36 minutes.
+
+```{r}
+knitr::include_graphics("figures/career_evolution_per36.png")
+```
+
+The decline is smaller here, especially for rebounds and assists, so the per-game numbers make it look worse than it was. His scoring still clearly fell after he left the Rockets, and age likely played a big part. Westbrook was one of the most athletic players in the league and relied on that athleticism to score. He was 32 when he left the Rockets, around the age when many players start to decline physically.
+
+## Role, Efficiency and Shot Profile
+
+Points, rebounds and assists only tell part of the story, as two players can have similar box scores but play completely differently. To see how he played, I looked at more advanced statistics and picked four for each of three themes: role, efficiency, and where his points came from. The dashed line in each panel is the median across his seasons, and each panel has its own y-axis.
+
+```{r}
+knitr::include_graphics("figures/style_evolution.png")
+```
+
+| Theme | Statistics |
+| --- | --- |
+| Role | Minutes, usage % (share of team plays he used), assist % (share of teammates' baskets he assisted), and the share of his made shots that were unassisted |
+| Efficiency | True shooting % (counts twos, threes and free throws), 3P%, FT%, and turnovers per 100 plays |
+| Shot profile | Share of his points from the paint, mid-range, threes and free throws, which add up to 100% |
+
+His role was largest in 2016-17 MVP season, where his usage was 40.3% and his assist rate was 53.6%. After this season, all of his role metrics start to decrease with a sharp drop off after 2020-21. Typically, only star players are given isolation opportunities to score, whereas role players rely more heavily on designed set plays and assisted shots. This shows a clear transition from being the main ball-handler to role player.  
+
+His efficiency changed much less. His true shooting stayed between 48.9% and 55.4% every season, even as his role shrank. The exception was free throws, which fell from 84.5% in 2016-17 to 65.6% two seasons later and stayed below 70% from 2020-21 on. An improvement in three-point shooting (apart from a spike during his MVP season) in the latter half of his career likely helped make up for this, stabilizing his true shooting percentage. Surprisingly, his turnovers per 100 plays peaked late, at 14.6 in 2024-25. He had fewer turnovers per game than in 2020-21 (3.2 compared to 4.8), but was involved in far fewer plays.
+
+His shot profile changed the most at the end. Mid-range shots made up 13% to 23% of his points every season through 2020-21, but only 4.6% in 2024-25. In 2023-24, 62.3% of his points came from the paint, the highest of his career. Then with the Kings in 2025-26, threes took over at 39.5% of his points, just ahead of the paint at 38.9%.
+
+Westbrook has often been criticized as a high-usage player who could not change his playstyle, but these plots tell a different story. He started his career when mid-range shots were common, and the league later shifted toward threes due to the dominance of Stephen Curry. Many believed he could not adapt, but late in his career he relied more on threes and made them at a higher rate than in most of his earlier seasons. He also moved away from mid-range shots, which many teams now see as inefficient.
+
+## Triple-Doubles and Winning
+
+Westbrook is best known for his triple-doubles. He made them look so easy that many believed he was just padding his statistics without helping his team win. To look into this, I compared his team's win percentage in games with and without a triple-double. The error bars are 95% confidence intervals.
+
+```{r, out.width="70%", fig.align="center"}
+knitr::include_graphics("figures/td_win_overall.png")
+```
+
+His team won 73.2% of his 209 triple-double games, compared to 53.6% of his other games. The intervals do not overlap, so this is a clear difference. However, he played for seven teams of very different quality, so I also checked whether this holds within each team.
+
+```{r}
+knitr::include_graphics("figures/td_win_by_team.png")
+```
+
+The win percentage was higher with a triple-double for every team except the Rockets, where it was about the same. Most of the overall difference comes from two teams. The Thunder won 79.7% of his triple-double games and 57.2% of the others, and the Wizards won 60.5% compared to 25.9%. For the other five teams, the difference is not clear. He had 14 or fewer triple-doubles with each of them, so the intervals are very wide and not very informative.
+
+Still, this does not mean that triple-doubles cause wins. Getting 10 assists requires teammates to make shots, which also helps the team win, so a triple-double may partly be a sign that the whole team played well.
+
+## Performance Against Opponents
+
+Next, I looked at whether he played better against certain teams. To make the comparison fair, I compared each game to his own average for that season, so +2 in points means he scored 2 more than his season average.
+
+```{r, out.width="85%", fig.align="center"}
+knitr::include_graphics("figures/opponent_heatmap.png")
+```
+
+The opponents are ordered by his average standardized difference across points, rebounds, assists and true shooting. He played best against the Nets and worst against the Clippers. His teams tended to win a little more against the opponents he played well against, but the pattern is weak.
+
+Other factors, such as his teammates performances and the strength of the opponent, likely matter more. For example, he played worse than usual against the Hornets and Pistons, but his teams won much more often. Both were bad teams for much of his career, and would sometimes purposely lose in order to improve their draft odds. Moreover, most of the differences are small, usually within about 2 points, 1 rebound and 1 assist. Some of them are probably just noise, so this plot might not be the most informative.
+
+## Classifying Wins and Losses
+
+The triple-double results made me wonder how much his full box score says about whether his team won. I compared two models: logistic regression and AdaBoost. Since the box score is only known after the game, the models classify games that already happened and do not predict future ones.
+
+The dataset has 92 possible predictors. I used AI to help narrow these down to 27, leaving out columns that could give away the result of the game or that had data problems. The 27 left cover his box score, shooting, role and shot profile, along with home court and pace.
+
+I evaluated both models with 5-fold cross-validation. For AdaBoost, I used up to 3,000 trees of depth 3 with a learning rate of 0.01 and chose the number of trees with a separate 5-fold cross-validation within the training games.
+
+```{r, out.width="85%", fig.align="center"}
+knitr::include_graphics("figures/roc_curves.png")
+```
+
+| Model | AUC | Accuracy |
+| --- | --- | --- |
+| Logistic regression | 0.740 | 0.679 |
+| AdaBoost | 0.722 | 0.659 |
+| Always predict a win | 0.500 | 0.567 |
+
+Both models beat always predicting a win, so his box score does say something about the result. Logistic regression did slightly better than AdaBoost, even after tuning. This suggests that the relationships are mostly simple, and that the extra flexibility of the trees did not help much. It is also possible that narrowing down the predictors using AI removed some complex interactions that AdaBoost could have used.
+
+## Which Statistics Matter Most
+
+A natural follow-up is which statistics were the most useful. The cross-validation fit five AdaBoost models, one for each fold, so I averaged the importance of each variable across the five. Importance is how much each variable reduced the model's error, scaled to add up to 100 percentage. The color shows whether the predicted chance of winning goes up (blue) or down (red) on average when the variable goes from a low value (10th percentile) to a high one (90th percentile). This is a simple approach, and but should be okay here since the statistics are monotonic.
+
+```{r, out.width="85%", fig.align="center"}
+knitr::include_graphics("figures/variable_importance.png")
+```
+
+The most important variable was assist ratio, which is the share of his plays that ended in an assist. It was followed by personal fouls, true shooting, and the share of his shots that were threes, which were all close to each other. There is a noticable fall off after.
+
+Assist ratio and true shooting went along with winning, which makes sense. Passing gets the whole team involved, and basketball is still a team sport that one player is unlikely to win alone. A higher true shooting percentage means he scored more efficiently, meaning he maximized his possesions. 
+
+Taking more threes and committing more fouls went along with losing. Westbrook has been historically labeled a bad three-point shooter and has tendencies to shoot his team out of games when he tries to take over a game with threes. Accumulating many fouls might reduce his playing time since a player is out of the game after six. 
+
+Interestingly, his points and turnovers had little importance. Many people see scoring as the most important part of basketball, but it must be done in an efficient manner. Still, getting teammates involved matters even more. Westbrook was also criticized for his turnovers, but they had almost no importance here. However, some of these variables overlap, such as assists and assist ratio. When one of them is used in the model, the other adds less importance, so a low importance does not mean that a statistic is unrelated to winning.
+
+## Conclusion
+
+This analysis followed Westbrook from a promising rookie, to an MVP who averaged triple-doubles, to a role player with fewer minutes. His role and shot profile changed a lot over that time, while his overall shooting efficiency stayed about the same. This goes against the idea that he could not adapt his playstyle.
+
+His teams also won more often when he had a triple-double, although most of this difference came from his Thunder and Wizards seasons. The classification models showed that his box score can be predictive of team success, with passing and efficient shooting mattering the most. These results cannot prove that his triple-doubles and overall impact caused his teams to win, but the criticism that they were empty statistics and that he did not contribute to winning does not seem justified.
+
+There are some important limitations. This is observational data on one player, and it does not account for his teammates, coaches, opponent strength or game situation, so the results show associations and not causal effects. The models also only classify games that already happened, so they do not show how well his statistics would predict future games. A next step would be to add data on his teammates and opponents, which would help separate his own performance from the quality of the teams around him.
+
