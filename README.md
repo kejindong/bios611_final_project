@@ -176,13 +176,21 @@ In the RStudio Files panel, navigate to the `work` directory. Click *More* and s
 
 ### 3. Run the Analysis
 
-In the RStudio Terminal tab, run `make`:
+Run all commands in the RStudio Terminal tab. 
+
+Switch to the `work` directory:
+
+```bash
+cd work
+```
+
+To run all the analyses to generate the final report, run `make`:
 
 ```bash
 make
 ```
 
-This runs all the analyses to generate the final report. To delete all generated files and start over, run:
+To delete all generated files and start over, run:
 
 ```bash
 make clean
