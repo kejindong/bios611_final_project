@@ -2,9 +2,7 @@
 
 ## Overview
 
-Russell Westbrook is one of the most accomplished and polarizing players in NBA history. Despite his individual achievements, he has often been criticized for not contributing to winning basketball. 
-
-This project uses every regular-season game he has played in to examine the evolution of his career through data visualization and classification models. It aims to answer four questions:
+Russell Westbrook is one of the most accomplished and polarizing players in NBA history. Despite his individual achievements, he has often been criticized for not contributing to winning basketball. This project uses every regular-season game he has played in to examine the evolution of his career through data visualization and classification models. It aims to answer four questions:
 
 1. How did his production, role, efficiency and shot profile change over his career?
 2. Does his team win more often when he has a triple-double?
@@ -184,13 +182,13 @@ In the RStudio Terminal tab, run `make`:
 make
 ```
 
-This does all the analysis to generate the final report. To delete all generated files and start over, run:
+This runs all the analyses to generate the final report. To delete all generated files and start over, run:
 
 ```bash
 make clean
 ```
 
-To regenerate the analysis and report, run:
+To regenerate the final report, run:
 
 ```bash
 make
