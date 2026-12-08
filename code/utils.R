@@ -1,10 +1,13 @@
+## cleaning environment
+rm(list = ls())
+
 ## loading libraries
 library(tidyverse)
 
 ## ensuring directory
 ensure_directory <- function(directory)
 {
-  if(!dir.exists(directory))
+  if (!dir.exists(directory))
   {
     dir.create(directory)
   }
@@ -41,7 +44,7 @@ team_bands <- function(games)
   games %>%
     group_by(season) %>%
     summarize(team = paste(abbr[unique(playerTeam)], collapse = "/\n")) %>%
-    mutate(x = row_number(),block = cumsum(team != lag(team, default = ""))) %>%
+    mutate(x = row_number(), block = cumsum(team != lag(team, default = ""))) %>%
     group_by(block, team) %>%
     summarize(xmin = min(x) - 0.5, xmax = max(x) + 0.5, .groups = "drop") %>%
     mutate(shade = block %% 2 == 0)
